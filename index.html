@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Dashboard</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem('pd_theme');
+      document.documentElement.dataset.theme = (t === '"dark"' || t === 'dark') ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <header id="site-header">
+    <span class="site-title">Personal Dashboard</span>
+    <button id="theme-toggle" aria-label="Toggle light/dark theme">🌓 Toggle Theme</button>
+  </header>
+  <div id="app">
+    <div id="widget-greeting">
+      <p id="greeting-time" class="greeting-time"></p>
+      <p id="greeting-date" class="greeting-date"></p>
+      <p id="greeting-text" class="greeting-text"></p>
+      <form id="greeting-name-form" class="greeting-name-form" novalidate>
+        <input
+          id="greeting-name-input"
+          type="text"
+          maxlength="50"
+          placeholder="Enter your name"
+          aria-label="Your name"
+          autocomplete="off"
+        />
+        <button type="submit">Save</button>
+        <span id="greeting-name-error" class="validation-error" hidden></span>
+      </form>
+    </div>
+    <div id="widget-timer">
+      <p id="timer-display" class="timer-display">25:00</p>
+      <div class="timer-controls">
+        <button id="timer-start">Start</button>
+        <button id="timer-stop" disabled>Stop</button>
+        <button id="timer-reset">Reset</button>
+      </div>
+    </div>
+    <div id="widget-todo">
+      <h2 class="widget-heading">To-Do List</h2>
+      <form id="todo-add-form" class="todo-add-form" novalidate>
+        <input
+          id="todo-add-input"
+          type="text"
+          placeholder="Add a new task…"
+          aria-label="New task description"
+          autocomplete="off"
+        />
+        <button type="submit">Add</button>
+        <span id="todo-add-error" class="validation-error" hidden></span>
+      </form>
+      <div id="todo-list"></div>
+    </div>
+    <div id="widget-links">
+      <h2 class="widget-heading">Quick Links</h2>
+      <form id="links-add-form" class="links-add-form" novalidate>
+        <input
+          id="links-label-input"
+          type="text"
+          placeholder="Label"
+          aria-label="Link label"
+          autocomplete="off"
+        />
+        <span id="links-label-error" class="validation-error" hidden></span>
+        <input
+          id="links-url-input"
+          type="url"
+          placeholder="https://example.com"
+          aria-label="Link URL"
+          autocomplete="off"
+        />
+        <span id="links-url-error" class="validation-error" hidden></span>
+        <button type="submit">Add</button>
+      </form>
+      <div id="links-panel"></div>
+    </div>
+  </div>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,488 @@
+/* css/dashboard.css */
+
+/* ── Theme custom properties ─────────────────────────────────────────────── */
+
+[data-theme="light"] {
+  --color-bg:          #f5f5f5;   /* page background */
+  --color-text:        #1a1a1a;   /* primary text — contrast vs bg: ~14:1 */
+  --color-surface:     #ffffff;   /* widget card background */
+  --color-surface-text:#1a1a1a;   /* text on widget surface — contrast vs surface: ~21:1 */
+  --color-border:      #d0d0d0;
+  --color-accent:      #0057b8;   /* buttons / links — contrast vs surface: ~7.5:1 */
+  --color-accent-text: #ffffff;   /* text on accent — contrast vs accent: ~7.5:1 */
+  --color-error:       #c0392b;
+  --color-muted:       #555555;
+}
+
+[data-theme="dark"] {
+  --color-bg:          #121212;   /* page background */
+  --color-text:        #e8e8e8;   /* primary text — contrast vs bg: ~15:1 */
+  --color-surface:     #1e1e1e;   /* widget card background */
+  --color-surface-text:#e8e8e8;   /* text on widget surface — contrast vs surface: ~13:1 */
+  --color-border:      #3a3a3a;
+  --color-accent:      #5ba4f5;   /* buttons / links — contrast vs surface: ~5.5:1 */
+  --color-accent-text: #0d0d0d;   /* text on accent — contrast vs accent: ~8:1 */
+  --color-error:       #ff6b6b;
+  --color-muted:       #aaaaaa;
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 1rem; /* ≥16px */
+  line-height: 1.5;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* ── Site header / theme toggle ──────────────────────────────────────────── */
+
+#site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-surface-text);
+}
+
+#theme-toggle {
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
+  border: none;
+  border-radius: 0.375rem;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+#theme-toggle:hover {
+  opacity: 0.85;
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ── App grid ────────────────────────────────────────────────────────────── */
+
+#app {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  padding: 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+@media (max-width: 767px) {
+  #app {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Widget cards ────────────────────────────────────────────────────────── */
+
+#widget-greeting,
+#widget-timer,
+#widget-todo,
+#widget-links {
+  background-color: var(--color-surface);
+  color: var(--color-surface-text);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* ── Storage warning banner ──────────────────────────────────────────────── */
+
+#storage-warning {
+  background: #b00;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-size: 1rem;
+}
+
+/* ── Validation errors ───────────────────────────────────────────────────── */
+
+.validation-error {
+  color: var(--color-error);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+/* ── Focus Timer widget ──────────────────────────────────────────────────── */
+
+.timer-display {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: center;
+  margin-bottom: 1rem;
+  color: var(--color-surface-text);
+  transition: color 0.2s;
+}
+
+.timer-ended {
+  color: var(--color-error);
+}
+
+.timer-controls {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.timer-controls button {
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
+  border: none;
+  border-radius: 0.375rem;
+  padding: 0.4rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.timer-controls button:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.timer-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.timer-controls button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ── To-Do List widget ───────────────────────────────────────────────────── */
+
+.widget-heading {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--color-surface-text);
+}
+
+.todo-add-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  align-items: center;
+}
+
+.todo-add-form input[type="text"] {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.4rem 0.6rem;
+  font-size: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  background-color: var(--color-surface);
+  color: var(--color-surface-text);
+}
+
+.todo-add-form input[type="text"]:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.todo-add-form button[type="submit"] {
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
+  border: none;
+  border-radius: 0.375rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.todo-add-form button[type="submit"]:hover {
+  opacity: 0.85;
+}
+
+.todo-add-form button[type="submit"]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Task rows */
+
+.todo-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.todo-row:last-child {
+  border-bottom: none;
+}
+
+.todo-checkbox {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  cursor: pointer;
+  accent-color: var(--color-accent);
+}
+
+.todo-description {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 1rem;
+  color: var(--color-surface-text);
+  word-break: break-word;
+}
+
+/* Completed task visual distinction */
+.task-completed .todo-description {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+
+/* Task action buttons */
+.todo-btn {
+  flex-shrink: 0;
+  background-color: transparent;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.todo-btn:hover {
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.todo-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.todo-btn-delete {
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+.todo-btn-delete:hover {
+  background-color: var(--color-error);
+  color: #fff;
+}
+
+/* Edit mode */
+.todo-edit-input {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.3rem 0.5rem;
+  font-size: 1rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 0.375rem;
+  background-color: var(--color-surface);
+  color: var(--color-surface-text);
+}
+
+.todo-edit-input:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+/* Empty state */
+.todo-empty {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  padding: 0.5rem 0;
+}
+
+/* ── Quick Links widget ──────────────────────────────────────────────────── */
+
+.links-add-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  align-items: flex-start;
+}
+
+.links-add-form input[type="text"],
+.links-add-form input[type="url"] {
+  flex: 1 1 8rem;
+  min-width: 0;
+  padding: 0.4rem 0.6rem;
+  font-size: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  background-color: var(--color-surface);
+  color: var(--color-surface-text);
+}
+
+.links-add-form input[type="text"]:focus,
+.links-add-form input[type="url"]:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.links-add-form button[type="submit"] {
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
+  border: none;
+  border-radius: 0.375rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.links-add-form button[type="submit"]:hover {
+  opacity: 0.85;
+}
+
+.links-add-form button[type="submit"]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Link rows */
+
+.links-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.links-row:last-child {
+  border-bottom: none;
+}
+
+.links-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
+  border: none;
+  border-radius: 0.375rem;
+  padding: 0.4rem 0.75rem;
+  font-size: 1rem;
+  cursor: pointer;
+  text-align: left;
+  word-break: break-word;
+  transition: opacity 0.15s;
+}
+
+.links-btn:hover {
+  opacity: 0.85;
+}
+
+.links-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.links-delete-btn {
+  flex-shrink: 0;
+}
+
+/* Empty state */
+.links-empty {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  padding: 0.5rem 0;
+}
+
+/* ── Greeting widget ─────────────────────────────────────────────────────── */
+
+.greeting-time {
+  font-size: 3.5rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  color: var(--color-surface-text);
+  margin-bottom: 0.25rem;
+}
+
+.greeting-date {
+  font-size: 1rem;
+  color: var(--color-muted);
+  margin-bottom: 0.5rem;
+}
+
+.greeting-text {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-surface-text);
+  margin-bottom: 1rem;
+}
+
+.greeting-name-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.greeting-name-form input[type="text"] {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.4rem 0.6rem;
+  font-size: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  background-color: var(--color-surface);
+  color: var(--color-surface-text);
+}
+
+.greeting-name-form input[type="text"]:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.greeting-name-form button[type="submit"] {
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
+  border: none;
+  border-radius: 0.375rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.greeting-name-form button[type="submit"]:hover {
+  opacity: 0.85;
+}
+
+.greeting-name-form button[type="submit"]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
